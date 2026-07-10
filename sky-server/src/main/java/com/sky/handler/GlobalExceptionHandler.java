@@ -21,8 +21,8 @@ public class GlobalExceptionHandler {
      * @param ex
      * @return
      */
-    @ExceptionHandler
-    public Result exceptionHandler(SQLIntegrityConstraintViolationException ex) {
+    @ExceptionHandler(SQLIntegrityConstraintViolationException.class)
+    public Result handleSqlException(SQLIntegrityConstraintViolationException ex) {
         //Duplicate entry 'zhangsan' for key 'employee.idx_username'
         String message = ex.getMessage();
         if (message.contains("Duplicate entry")) {
@@ -33,5 +33,11 @@ public class GlobalExceptionHandler {
         } else {
             return Result.error(MessageConstant.UNKNOWN_ERROR);
         }
+    }
+
+    @ExceptionHandler(BaseException.class)
+    public Result<String> handleBaseException(BaseException ex){
+        log.error("异常：{}", ex.getMessage());
+        return Result.error(ex.getMessage());
     }
 }
