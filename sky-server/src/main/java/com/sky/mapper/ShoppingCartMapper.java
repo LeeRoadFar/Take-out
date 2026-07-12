@@ -21,4 +21,6 @@ public interface ShoppingCartMapper {
 
     @Delete("delete from shopping_cart where user_id = #{userID}")
     void deleteByUserId(Long userID);
+
+    void insertBatch(List<ShoppingCart> shoppingCartList);
 }
